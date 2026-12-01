@@ -137,7 +137,7 @@ class DrugApplicationsClient:
             api_key="YOUR_API_KEY",
         )
         client.drug_applications.get(
-            application_key="N:212099",
+            application_key="N:209637",
         )
         """
         _response = self._raw_client.get(application_key, request_options=request_options)
@@ -283,7 +283,7 @@ class AsyncDrugApplicationsClient:
 
         async def main() -> None:
             await client.drug_applications.get(
-                application_key="N:212099",
+                application_key="N:209637",
             )
 
 

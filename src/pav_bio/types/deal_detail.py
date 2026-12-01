@@ -85,12 +85,17 @@ class DealDetail(UniversalBaseModel):
 
     total_potential_value: typing.Optional[DealValue] = pydantic.Field(default=None)
     """
-    `total_value` when stated, else upfront plus milestones in one currency.
+    Total deal value: the upfront (cash and equity investment), fixed later payments, option fees and the contingent payments at their stated maximum (the largest of milestones, a combined contingent figure, CVRs and earn-outs, counted once). The stated headline instead when a part has no amount or another currency, or when it is larger and not an enterprise value; never a headline below the upfront.
+    """
+
+    total_excludes: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Parts `total_potential_value` could not count: stated with no amount or in another currency (upfront, equity, fixed_later, milestones, combined_contingent, option_fee, option_exercise_fee, near_term_payments, cvr, earnout, other_consideration), and `upfront` when a sum is served without any stated upfront.
     """
 
     upfront: typing.Optional[DealValue] = pydantic.Field(default=None)
     """
-    Upfront consideration.
+    Cash at signing or close plus any equity investment at its purchase amount.
     """
 
     upfront_and_near_term: typing.Optional[DealBoundedValue] = pydantic.Field(default=None)

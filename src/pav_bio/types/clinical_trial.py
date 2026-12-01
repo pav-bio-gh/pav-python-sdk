@@ -37,6 +37,11 @@ class ClinicalTrial(UniversalBaseModel):
     Overall recruitment/operational status of the trial.
     """
 
+    nct_why_stopped: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the trial stopped early, as reported by ClinicalTrials.gov. Null for trials that did not stop early.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

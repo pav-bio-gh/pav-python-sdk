@@ -3,7 +3,7 @@
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Pav%2FPython)
 [![pypi](https://img.shields.io/pypi/v/pav_bio)](https://pypi.python.org/pypi/pav_bio)
 
-Python client for the Pav API: biopharma programs, drugs, companies, trials, deals, patents and FDA records. Every resource has a `list` and a `get`; lists page for you.
+Python client for the Pav API: biopharma programs, drugs, companies, trials, deals, patents, FDA records, and Kit-1 System One biomedical decision models. Dataset resources expose `list` and `get` with automatic cursor paging; `models` and `systemone` run calibrated Kit-1 decisions.
 
 ## Table of Contents
 

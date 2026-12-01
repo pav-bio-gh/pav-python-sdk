@@ -12,8 +12,16 @@ import asyncio
 import os
 
 import pytest
-
-from pav_bio import AsyncPav, BadRequestError, NotFoundError, Pav, UnauthorizedError
+from pav_bio import (
+    AsyncPav,
+    BadRequestError,
+    Choice,
+    NotFoundError,
+    Noul,
+    Pav,
+    Score,
+    UnauthorizedError,
+)
 
 BASE_URL = os.environ.get("PAV_BASE_URL", "https://api.pav.bio")
 
@@ -100,3 +108,62 @@ def test_async_client() -> None:
         return len(page.items)
 
     assert asyncio.run(run()) == 1
+
+
+def test_models_and_systemone(client: Pav) -> None:
+    models = client.models.list()
+    names = [m.name for m in models.models]
+    assert "kit-1" in names
+    assert "kit-1-duo" in names
+
+    res = client.system_one(
+        {
+            "company": "Example Therapeutics",
+            "drug": "EX-402",
+            "excerpt": (
+                "Following an interim futility analysis of the Phase 2b LUNG-2 trial "
+                "showing median PFS of 4.1 months vs 4.3 months for placebo (HR 0.96, p=0.78), "
+                "the company discontinued development of EX-402 in non-small cell lung cancer."
+            ),
+        },
+        {
+            "program_status": Choice(
+                instructions="What is the current development status of EX-402 in NSCLC?",
+                criteria={
+                    "active": "Actively advancing or enrolling in clinical trials",
+                    "discontinued": "Terminated, halted, or dropped from development",
+                    "approved": "Approved for commercial marketing",
+                    "none_of_the_above": "None of the above / cannot be determined",
+                },
+            ),
+            "safety_hold": Noul(
+                instructions="Was EX-402 halted due to a safety or toxicity issue?",
+                criteria={
+                    "true": "Stopped because of adverse events, toxicity, or FDA clinical hold",
+                    "false": "Stopped for non-safety reasons such as futility, or not stopped",
+                },
+            ),
+            "efficacy_signal": Score(
+                instructions="Rate the clinical efficacy signal reported for EX-402 in NSCLC.",
+                criteria=[
+                    "No clinical benefit or missed primary endpoint",
+                    "Early or mixed efficacy signal needing confirmation",
+                    "Clear, statistically significant clinical benefit",
+                ],
+            ),
+        },
+        model="kit-1",
+    )
+    assert res.model == "kit-1"
+    status_ans = res.answers["program_status"]
+    assert status_ans.type == "choice"
+    assert status_ans.choice == "discontinued"
+    assert status_ans.confidence > 0.8
+    safety_ans = res.answers["safety_hold"]
+    assert safety_ans.type == "noul"
+    assert safety_ans.noul < 0.2
+    eff_ans = res.answers["efficacy_signal"]
+    assert eff_ans.type == "score"
+    assert eff_ans.score < 0.5
+    assert eff_ans.probabilities[0] > 0.8
+    assert isinstance(eff_ans.legend[0], str)

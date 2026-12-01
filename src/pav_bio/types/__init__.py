@@ -6,6 +6,10 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .choice_answer import ChoiceAnswer
+    from .choice_question import ChoiceQuestion
+    from .choice_question_criteria_value import ChoiceQuestionCriteriaValue
+    from .choice_question_instructions import ChoiceQuestionInstructions
     from .clinical_trial import ClinicalTrial
     from .company import Company
     from .company_acquisition import CompanyAcquisition
@@ -47,6 +51,14 @@ if typing.TYPE_CHECKING:
     from .fda_record_record_type import FdaRecordRecordType
     from .fda_submission import FdaSubmission
     from .indication_term import IndicationTerm
+    from .model_metadata import ModelMetadata
+    from .model_metadata_list import ModelMetadataList
+    from .noul_answer import NoulAnswer
+    from .noul_criteria import NoulCriteria
+    from .noul_criteria_false import NoulCriteriaFalse
+    from .noul_criteria_true import NoulCriteriaTrue
+    from .noul_question import NoulQuestion
+    from .noul_question_instructions import NoulQuestionInstructions
     from .patent_company import PatentCompany
     from .patent_drug import PatentDrug
     from .patent_family import PatentFamily
@@ -64,13 +76,31 @@ if typing.TYPE_CHECKING:
     from .program_list_response_data import ProgramListResponseData
     from .program_summary import ProgramSummary
     from .program_summary_basis import ProgramSummaryBasis
+    from .score_answer import ScoreAnswer
+    from .score_answer_legend_value import ScoreAnswerLegendValue
+    from .score_question import ScoreQuestion
+    from .score_question_criteria_item import ScoreQuestionCriteriaItem
+    from .score_question_instructions import ScoreQuestionInstructions
     from .sponsor_ref import SponsorRef
+    from .stopped_trial import StoppedTrial
+    from .system_one_response import SystemOneResponse
+    from .system_one_response_answers_value import (
+        SystemOneResponseAnswersValue,
+        SystemOneResponseAnswersValue_Choice,
+        SystemOneResponseAnswersValue_Noul,
+        SystemOneResponseAnswersValue_Score,
+    )
+    from .system_one_usage import SystemOneUsage
     from .target_term import TargetTerm
     from .trial import Trial
     from .trial_list_response import TrialListResponse
     from .trial_program import TrialProgram
     from .view import View
 _dynamic_imports: typing.Dict[str, str] = {
+    "ChoiceAnswer": ".choice_answer",
+    "ChoiceQuestion": ".choice_question",
+    "ChoiceQuestionCriteriaValue": ".choice_question_criteria_value",
+    "ChoiceQuestionInstructions": ".choice_question_instructions",
     "ClinicalTrial": ".clinical_trial",
     "Company": ".company",
     "CompanyAcquisition": ".company_acquisition",
@@ -112,6 +142,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FdaRecordRecordType": ".fda_record_record_type",
     "FdaSubmission": ".fda_submission",
     "IndicationTerm": ".indication_term",
+    "ModelMetadata": ".model_metadata",
+    "ModelMetadataList": ".model_metadata_list",
+    "NoulAnswer": ".noul_answer",
+    "NoulCriteria": ".noul_criteria",
+    "NoulCriteriaFalse": ".noul_criteria_false",
+    "NoulCriteriaTrue": ".noul_criteria_true",
+    "NoulQuestion": ".noul_question",
+    "NoulQuestionInstructions": ".noul_question_instructions",
     "PatentCompany": ".patent_company",
     "PatentDrug": ".patent_drug",
     "PatentFamily": ".patent_family",
@@ -129,7 +167,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProgramListResponseData": ".program_list_response_data",
     "ProgramSummary": ".program_summary",
     "ProgramSummaryBasis": ".program_summary_basis",
+    "ScoreAnswer": ".score_answer",
+    "ScoreAnswerLegendValue": ".score_answer_legend_value",
+    "ScoreQuestion": ".score_question",
+    "ScoreQuestionCriteriaItem": ".score_question_criteria_item",
+    "ScoreQuestionInstructions": ".score_question_instructions",
     "SponsorRef": ".sponsor_ref",
+    "StoppedTrial": ".stopped_trial",
+    "SystemOneResponse": ".system_one_response",
+    "SystemOneResponseAnswersValue": ".system_one_response_answers_value",
+    "SystemOneResponseAnswersValue_Choice": ".system_one_response_answers_value",
+    "SystemOneResponseAnswersValue_Noul": ".system_one_response_answers_value",
+    "SystemOneResponseAnswersValue_Score": ".system_one_response_answers_value",
+    "SystemOneUsage": ".system_one_usage",
     "TargetTerm": ".target_term",
     "Trial": ".trial",
     "TrialListResponse": ".trial_list_response",
@@ -160,6 +210,10 @@ def __dir__():
 
 
 __all__ = [
+    "ChoiceAnswer",
+    "ChoiceQuestion",
+    "ChoiceQuestionCriteriaValue",
+    "ChoiceQuestionInstructions",
     "ClinicalTrial",
     "Company",
     "CompanyAcquisition",
@@ -201,6 +255,14 @@ __all__ = [
     "FdaRecordRecordType",
     "FdaSubmission",
     "IndicationTerm",
+    "ModelMetadata",
+    "ModelMetadataList",
+    "NoulAnswer",
+    "NoulCriteria",
+    "NoulCriteriaFalse",
+    "NoulCriteriaTrue",
+    "NoulQuestion",
+    "NoulQuestionInstructions",
     "PatentCompany",
     "PatentDrug",
     "PatentFamily",
@@ -218,7 +280,19 @@ __all__ = [
     "ProgramListResponseData",
     "ProgramSummary",
     "ProgramSummaryBasis",
+    "ScoreAnswer",
+    "ScoreAnswerLegendValue",
+    "ScoreQuestion",
+    "ScoreQuestionCriteriaItem",
+    "ScoreQuestionInstructions",
     "SponsorRef",
+    "StoppedTrial",
+    "SystemOneResponse",
+    "SystemOneResponseAnswersValue",
+    "SystemOneResponseAnswersValue_Choice",
+    "SystemOneResponseAnswersValue_Noul",
+    "SystemOneResponseAnswersValue_Score",
+    "SystemOneUsage",
     "TargetTerm",
     "Trial",
     "TrialListResponse",
