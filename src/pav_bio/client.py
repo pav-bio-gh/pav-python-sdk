@@ -12,6 +12,7 @@ from .core.logging import LogConfig, Logger
 from .environment import PavEnvironment
 
 if typing.TYPE_CHECKING:
+    from .types.system_one_response import SystemOneResponse
     from .accelerated_approvals.client import AcceleratedApprovalsClient, AsyncAcceleratedApprovalsClient
     from .advisory_committee_meetings.client import (
         AdvisoryCommitteeMeetingsClient,
@@ -22,6 +23,7 @@ if typing.TYPE_CHECKING:
     from .deals.client import AsyncDealsClient, DealsClient
     from .drug_applications.client import AsyncDrugApplicationsClient, DrugApplicationsClient
     from .drugs.client import AsyncDrugsClient, DrugsClient
+    from .models.client import AsyncModelsClient, ModelsClient
     from .orange_book_exclusivities.client import AsyncOrangeBookExclusivitiesClient, OrangeBookExclusivitiesClient
     from .orange_book_patents.client import AsyncOrangeBookPatentsClient, OrangeBookPatentsClient
     from .orange_book_products.client import AsyncOrangeBookProductsClient, OrangeBookProductsClient
@@ -30,6 +32,7 @@ if typing.TYPE_CHECKING:
     from .programs.client import AsyncProgramsClient, ProgramsClient
     from .purple_book_products.client import AsyncPurpleBookProductsClient, PurpleBookProductsClient
     from .recalls.client import AsyncRecallsClient, RecallsClient
+    from .systemone.client import AsyncSystemoneClient, SystemoneClient
     from .trials.client import AsyncTrialsClient, TrialsClient
     from .warning_letters.client import AsyncWarningLettersClient, WarningLettersClient
 
@@ -137,6 +140,8 @@ class Pav:
         self._complete_response_letters: typing.Optional[CompleteResponseLettersClient] = None
         self._accelerated_approvals: typing.Optional[AcceleratedApprovalsClient] = None
         self._advisory_committee_meetings: typing.Optional[AdvisoryCommitteeMeetingsClient] = None
+        self._models: typing.Optional[ModelsClient] = None
+        self._systemone: typing.Optional[SystemoneClient] = None
 
     @property
     def programs(self):
@@ -274,6 +279,40 @@ class Pav:
             self._advisory_committee_meetings = AdvisoryCommitteeMeetingsClient(client_wrapper=self._client_wrapper)
         return self._advisory_committee_meetings
 
+    @property
+    def models(self):
+        if self._models is None:
+            from .models.client import ModelsClient  # noqa: E402
+
+            self._models = ModelsClient(client_wrapper=self._client_wrapper)
+        return self._models
+
+    @property
+    def systemone(self):
+        if self._systemone is None:
+            from .systemone.client import SystemoneClient  # noqa: E402
+
+            self._systemone = SystemoneClient(client_wrapper=self._client_wrapper)
+        return self._systemone
+
+    def system_one(
+        self,
+        state: typing.Any,
+        questions: typing.Mapping[str, typing.Any],
+        *,
+        model: typing.Optional[str] = None,
+        request_options: typing.Optional[typing.Any] = None,
+    ) -> SystemOneResponse:
+        """Run Kit-1 System One judgments over ``state`` (alias for ``client.systemone.evaluate``)."""
+        kwargs: typing.Dict[str, typing.Any] = {
+            "state": state,
+            "questions": dict(questions),
+            "request_options": request_options,
+        }
+        if model is not None:
+            kwargs["model"] = model
+        return self.systemone.evaluate(**kwargs)
+
 
 def _make_default_async_client(
     timeout: typing.Optional[float],
@@ -399,6 +438,8 @@ class AsyncPav:
         self._complete_response_letters: typing.Optional[AsyncCompleteResponseLettersClient] = None
         self._accelerated_approvals: typing.Optional[AsyncAcceleratedApprovalsClient] = None
         self._advisory_committee_meetings: typing.Optional[AsyncAdvisoryCommitteeMeetingsClient] = None
+        self._models: typing.Optional[AsyncModelsClient] = None
+        self._systemone: typing.Optional[AsyncSystemoneClient] = None
 
     @property
     def programs(self):
@@ -537,6 +578,40 @@ class AsyncPav:
                 client_wrapper=self._client_wrapper
             )
         return self._advisory_committee_meetings
+
+    @property
+    def models(self):
+        if self._models is None:
+            from .models.client import AsyncModelsClient  # noqa: E402
+
+            self._models = AsyncModelsClient(client_wrapper=self._client_wrapper)
+        return self._models
+
+    @property
+    def systemone(self):
+        if self._systemone is None:
+            from .systemone.client import AsyncSystemoneClient  # noqa: E402
+
+            self._systemone = AsyncSystemoneClient(client_wrapper=self._client_wrapper)
+        return self._systemone
+
+    async def system_one(
+        self,
+        state: typing.Any,
+        questions: typing.Mapping[str, typing.Any],
+        *,
+        model: typing.Optional[str] = None,
+        request_options: typing.Optional[typing.Any] = None,
+    ) -> SystemOneResponse:
+        """Run Kit-1 System One judgments over ``state`` (alias for ``client.systemone.evaluate``)."""
+        kwargs: typing.Dict[str, typing.Any] = {
+            "state": state,
+            "questions": dict(questions),
+            "request_options": request_options,
+        }
+        if model is not None:
+            kwargs["model"] = model
+        return await self.systemone.evaluate(**kwargs)
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: PavEnvironment) -> str:

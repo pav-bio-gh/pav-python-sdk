@@ -28,6 +28,11 @@ class ProgramSummary(UniversalBaseModel):
     When a `discontinued` program stopped; null otherwise.
     """
 
+    status_uncertain: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the program is `active` because the company still lists or describes it, but every clinical trial linked to it stopped early (terminated or withdrawn). A stopped trial does not mean the drug failed: sponsors stop trials for strategy, funding or enough data. The full record lists them.
+    """
+
     basis: typing.Optional[ProgramSummaryBasis] = pydantic.Field(default=None)
     """
     `company_pipeline`, `regulatory_approval` or `clinical_trial_registry`.

@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .clinical_trial import ClinicalTrial
 from .indication_term import IndicationTerm
 from .program_basis import ProgramBasis
+from .stopped_trial import StoppedTrial
 from .target_term import TargetTerm
 
 
@@ -25,6 +26,16 @@ class Program(UniversalBaseModel):
     discontinued_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     When a `discontinued` program stopped; null otherwise.
+    """
+
+    status_uncertain: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the program is `active` because the company still lists or describes it, but every clinical trial linked to it stopped early (terminated or withdrawn). A stopped trial does not mean the drug failed: sponsors stop trials for strategy, funding or enough data. `stopped_trials` lists them.
+    """
+
+    stopped_trials: typing.Optional[typing.List[StoppedTrial]] = pydantic.Field(default=None)
+    """
+    When `status_uncertain` is true, each stopped trial and the reason its sponsor gave. Empty otherwise.
     """
 
     basis: typing.Optional[ProgramBasis] = pydantic.Field(default=None)

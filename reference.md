@@ -1616,7 +1616,7 @@ client = Pav(
 )
 
 client.orange_book_products.get(
-    record_key="orange_book_product:N:209637:005",
+    record_key="orange_book_product:A:220336:001",
 )
 
 ```
@@ -1843,7 +1843,7 @@ client = Pav(
 )
 
 client.orange_book_patents.get(
-    record_key="orange_book_patent:N:209637:005:11318191:U-1852",
+    record_key="orange_book_patent:N:215866:001:12295987:U-4192",
 )
 
 ```
@@ -2062,7 +2062,7 @@ client = Pav(
 )
 
 client.orange_book_exclusivities.get(
-    record_key="orange_book_exclusivity:A:202387:001:PC:2026-11-24",
+    record_key="orange_book_exclusivity:N:215866:001:NPP:2028-12-19",
 )
 
 ```
@@ -2281,7 +2281,7 @@ client = Pav(
 )
 
 client.purple_book_products.get(
-    record_key="purple_book_product:101379:001",
+    record_key="purple_book_product:125858:001",
 )
 
 ```
@@ -2500,7 +2500,7 @@ client = Pav(
 )
 
 client.orphan_designations.get(
-    record_key="orphan_designation:383",
+    record_key="orphan_designation:1145626",
 )
 
 ```
@@ -2711,7 +2711,7 @@ client = Pav(
 )
 
 client.warning_letters.get(
-    record_key="warning_letter:/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cocos-holistic-specialties-apothecary-612001-01042021",
+    record_key="warning_letter:/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aidance-scientific-inc-735346-10012026",
 )
 
 ```
@@ -2922,7 +2922,7 @@ client = Pav(
 )
 
 client.recalls.get(
-    record_key="recall:/safety/recalls-market-withdrawals-safety-alerts/kiriko-llc-issues-voluntary-nationwide-recall-a1-slim-due-undeclared-sibutramine-phenolphthalein-and",
+    record_key="recall:/safety/recalls-market-withdrawals-safety-alerts/par-health-issues-voluntary-nationwide-recall-two-lots-brevitalr-sodium-500-mgvial-civ-methohexital",
 )
 
 ```
@@ -3133,7 +3133,7 @@ client = Pav(
 )
 
 client.drug_applications.get(
-    application_key="N:212099",
+    application_key="N:209637",
 )
 
 ```
@@ -3344,7 +3344,7 @@ client = Pav(
 )
 
 client.complete_response_letters.get(
-    record_key="complete_response_letter:021164Orig1s000OtherActionLtrs.pdf",
+    record_key="complete_response_letter:CRL_NDA218705_20260807.pdf",
 )
 
 ```
@@ -3555,7 +3555,7 @@ client = Pav(
 )
 
 client.accelerated_approvals.get(
-    record_key="accelerated_approval:ac13ec51004a44f8",
+    record_key="accelerated_approval:f71cabc6a2b2c470",
 )
 
 ```
@@ -3766,7 +3766,7 @@ client = Pav(
 )
 
 client.advisory_committee_meetings.get(
-    record_key="advisory_committee_meeting:/advisory-committees/advisory-committee-calendar/january-12-2016-meeting-psychopharmacologic-drugs-advisory-committee-meeting-announcement-01112016",
+    record_key="advisory_committee_meeting:/advisory-committees/advisory-committee-calendar/november-19-2026-microbiology-devices-panel-medical-devices-advisory-committee-meeting-announcement",
 )
 
 ```
@@ -3784,6 +3784,166 @@ client.advisory_committee_meetings.get(
 <dd>
 
 **record_key:** `str` — `record_key` from a list response. May contain `/`, `:` and spaces.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## models
+<details><summary><code>client.models.<a href="src/pav_bio/models/client.py">list</a>() -> ModelMetadataList</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Available Kit-1 decision models accepted by `POST /v1/systemone`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from pav_bio import Pav
+from pav_bio.environment import PavEnvironment
+
+client = Pav(
+    api_key="<token>",
+    environment=PavEnvironment.PRODUCTION,
+)
+
+client.models.list()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## systemone
+<details><summary><code>client.systemone.<a href="src/pav_bio/systemone/client.py">evaluate</a>(...) -> SystemOneResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass. Compatible with the TypeSafe System One wire contract.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from pav_bio import Pav
+from pav_bio.environment import PavEnvironment
+from pav_bio.systemone import SystemOneRequestQuestionsValue_Choice
+
+client = Pav(
+    api_key="<token>",
+    environment=PavEnvironment.PRODUCTION,
+)
+
+client.systemone.evaluate(
+    state="state",
+    questions={
+        "key": SystemOneRequestQuestionsValue_Choice(
+            criteria={},
+        )
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**state:** `SystemOneRequestState` — Clinical or biopharma context all questions in this request refer to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**questions:** `typing.Dict[str, SystemOneRequestQuestionsValue]` — Named questions to evaluate over `state`. You can mix `choice`, `noul` and `score` questions in a single request; answers return under the same keys.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model:** `typing.Optional[str]` — Model name from `GET /v1/models` (`kit-1` or `kit-1-duo`).
     
 </dd>
 </dl>
