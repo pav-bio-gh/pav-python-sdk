@@ -1,6 +1,6 @@
 [project]
 name = "pav-bio"
-version = "0.3.0"
+version = "0.4.0"
 description = "Python client for the Pav API: biopharma datasets and Kit-1 System One biomedical decision models."
 readme = "README.md"
 requires-python = ">=3.9"

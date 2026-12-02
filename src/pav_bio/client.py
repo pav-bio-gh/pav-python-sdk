@@ -23,6 +23,7 @@ if typing.TYPE_CHECKING:
     from .deals.client import AsyncDealsClient, DealsClient
     from .drug_applications.client import AsyncDrugApplicationsClient, DrugApplicationsClient
     from .drugs.client import AsyncDrugsClient, DrugsClient
+    from .financings.client import AsyncFinancingsClient, FinancingsClient
     from .models.client import AsyncModelsClient, ModelsClient
     from .orange_book_exclusivities.client import AsyncOrangeBookExclusivitiesClient, OrangeBookExclusivitiesClient
     from .orange_book_patents.client import AsyncOrangeBookPatentsClient, OrangeBookPatentsClient
@@ -128,6 +129,7 @@ class Pav:
         self._companies: typing.Optional[CompaniesClient] = None
         self._trials: typing.Optional[TrialsClient] = None
         self._deals: typing.Optional[DealsClient] = None
+        self._financings: typing.Optional[FinancingsClient] = None
         self._patents: typing.Optional[PatentsClient] = None
         self._orange_book_products: typing.Optional[OrangeBookProductsClient] = None
         self._orange_book_patents: typing.Optional[OrangeBookPatentsClient] = None
@@ -182,6 +184,14 @@ class Pav:
 
             self._deals = DealsClient(client_wrapper=self._client_wrapper)
         return self._deals
+
+    @property
+    def financings(self):
+        if self._financings is None:
+            from .financings.client import FinancingsClient  # noqa: E402
+
+            self._financings = FinancingsClient(client_wrapper=self._client_wrapper)
+        return self._financings
 
     @property
     def patents(self):
@@ -426,6 +436,7 @@ class AsyncPav:
         self._companies: typing.Optional[AsyncCompaniesClient] = None
         self._trials: typing.Optional[AsyncTrialsClient] = None
         self._deals: typing.Optional[AsyncDealsClient] = None
+        self._financings: typing.Optional[AsyncFinancingsClient] = None
         self._patents: typing.Optional[AsyncPatentsClient] = None
         self._orange_book_products: typing.Optional[AsyncOrangeBookProductsClient] = None
         self._orange_book_patents: typing.Optional[AsyncOrangeBookPatentsClient] = None
@@ -480,6 +491,14 @@ class AsyncPav:
 
             self._deals = AsyncDealsClient(client_wrapper=self._client_wrapper)
         return self._deals
+
+    @property
+    def financings(self):
+        if self._financings is None:
+            from .financings.client import AsyncFinancingsClient  # noqa: E402
+
+            self._financings = AsyncFinancingsClient(client_wrapper=self._client_wrapper)
+        return self._financings
 
     @property
     def patents(self):

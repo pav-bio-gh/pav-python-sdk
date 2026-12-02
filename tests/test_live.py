@@ -36,6 +36,7 @@ RESOURCES = {
     "companies": "company_id",
     "trials": "nct_id",
     "deals": "deal_id",
+    "financings": "financing_id",
     "patents": "family_id",
     "orange_book_products": "record_key",
     "orange_book_patents": "record_key",

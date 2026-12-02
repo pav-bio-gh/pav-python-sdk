@@ -3,18 +3,34 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.serialization import FieldMetadata
 from .duo_signals import DuoSignals
 from .score_answer_legend_value import ScoreAnswerLegendValue
 
 
 class ScoreAnswer(UniversalBaseModel):
-    auto_accept_95: typing.Optional[bool] = pydantic.Field(default=None)
+    auto_accept_95: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="auto_accept_95"),
+        pydantic.Field(
+            alias="auto_accept_95",
+            description="True when the answer's top-class probability meets the model's 95% calibration-set conformal auto-accept threshold.",
+        ),
+    ] = None
     """
     True when the answer's top-class probability meets the model's 95% calibration-set conformal auto-accept threshold.
     """
 
-    auto_accept_99: typing.Optional[bool] = pydantic.Field(default=None)
+    auto_accept_99: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="auto_accept_99"),
+        pydantic.Field(
+            alias="auto_accept_99",
+            description="True when the answer's top-class probability meets the model's 99% calibration-set conformal auto-accept threshold.",
+        ),
+    ] = None
     """
     True when the answer's top-class probability meets the model's 99% calibration-set conformal auto-accept threshold.
     """

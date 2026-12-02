@@ -1199,6 +1199,298 @@ client.deals.get(
 </dl>
 </details>
 
+## financings
+<details><summary><code>client.financings.<a href="src/pav_bio/financings/client.py">list</a>(...) -> FinancingListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Biotech equity financings (PIPEs, registered directs, follow-ons, warrant inducements and facilities), one row per financing. `from`/`to` filter on `announced_date`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from pav_bio import Pav
+from pav_bio.environment import PavEnvironment
+
+client = Pav(
+    api_key="<token>",
+    environment=PavEnvironment.PRODUCTION,
+)
+
+client.financings.list(
+    discrete_pipe_only=True,
+    limit=50,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `typing.Optional[typing.List[str]]` — Company ids, comma-separated. Includes the companies each one owns.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**company:** `typing.Optional[typing.List[str]]` — Ticker, company slug, or exact registered name/synonym; comma-separated. Includes the companies each one owns. Ambiguous text (matches more than one tracked company) is a 400 naming the candidates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**participant_id:** `typing.Optional[typing.List[str]]` — Investor, placement agent or underwriter company ids, comma-separated. Includes the companies each one owns.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**participant:** `typing.Optional[typing.List[str]]` — Investor, placement agent or underwriter ticker, company slug or exact registered name/synonym; comma-separated. Includes the companies each one owns. Ambiguous text (matches more than one tracked company) is a 400 naming the candidates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**participant_role:** `typing.Optional[typing.List[str]]` — Participant roles, comma-separated: `lead_investor`, `investor`, `insider_investor`, `lead_placement_agent`, `co_placement_agent`, `underwriter`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**financing_type:** `typing.Optional[typing.List[str]]` — Financing types, comma-separated: `pipe`, `registered_direct`, `rd_with_pipe_warrants`, `reverse_merger_pipe`, `warrant_inducement`, `convertible_financing`, `cmpo`, `underwritten_follow_on`, `atm_program`, `equity_line`, `debt_with_warrants`, `debt_to_equity_exchange`, `other`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage:** `typing.Optional[typing.List[str]]` — Current lifecycle stage (`latest_stage`), comma-separated: `announced`, `priced`, `closed`, `resale_filed`, `resale_effective`, `terminated`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**discrete_pipe_only:** `typing.Optional[bool]` — Only discrete PIPE and structured equity financings (excludes marketed follow-ons, CMPOs, ATMs, equity lines and debt).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**has_warrants:** `typing.Optional[bool]` — Filter by whether the financing includes investor warrants (`true` or `false`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**has_prefunded_warrants:** `typing.Optional[bool]` — Filter by whether the financing includes pre-funded warrants (`true` or `false`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**has_toxic_features:** `typing.Optional[bool]` — Filter by whether any tranche includes price-reset, full-ratchet, variable-rate, alternative-cashless or fundamental-transaction-put terms (`true` or `false`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**has_tier1specialist:** `typing.Optional[bool]` — Filter by whether a tier-1 biotech specialist investor participated (`true` or `false`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**min_gross_proceeds_usd:** `typing.Optional[float]` — Minimum `initial_gross_proceeds_usd` in USD.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_gross_proceeds_usd:** `typing.Optional[float]` — Maximum `initial_gross_proceeds_usd` in USD.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[datetime.date]` — On or after this date.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `typing.Optional[datetime.date]` — On or before this date.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[str]` — One of `announced_date`, `initial_gross_proceeds_usd`, `net_proceeds_usd`, `discount_to_close_pct`, `immediate_dilution_pct`, `stock_return_30d_pct`; prefix `-` to descend. Default `-announced_date`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Rows per page (1-200).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — `next_cursor` from the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.financings.<a href="src/pav_bio/financings/client.py">get</a>(...) -> FinancingDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One financing with its security tranches, participants, lifecycle events and SEC filings.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from pav_bio import Pav
+from pav_bio.environment import PavEnvironment
+
+client = Pav(
+    api_key="<token>",
+    environment=PavEnvironment.PRODUCTION,
+)
+
+client.financings.get(
+    financing_id="f8d9d7e0-2a4c-4c32-9f4e-6e9e8b2a1c3d",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**financing_id:** `str` — Financing id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## patents
 <details><summary><code>client.patents.<a href="src/pav_bio/patents/client.py">list</a>(...) -> PatentFamilyListResponse</code></summary>
 <dl>
@@ -3880,7 +4172,7 @@ client.models.list()
 <dl>
 <dd>
 
-Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass. Compatible with the TypeSafe System One wire contract.
+Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass, with conformal auto-accept flags and `kit-1-duo` cross-model agreement signals. Compatible with the TypeSafe System One wire contract.
 </dd>
 </dl>
 </dd>
