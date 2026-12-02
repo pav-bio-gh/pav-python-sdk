@@ -7,14 +7,19 @@ import typing
 import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.serialization import FieldMetadata
 from .duo_signals import DuoSignals
 from .score_answer_legend_value import ScoreAnswerLegendValue
 
 
 class SystemOneResponseAnswersValue_Choice(UniversalBaseModel):
     type: typing.Literal["choice"] = "choice"
-    auto_accept_95: typing.Optional[bool] = None
-    auto_accept_99: typing.Optional[bool] = None
+    auto_accept_95: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="auto_accept_95"), pydantic.Field(alias="auto_accept_95")
+    ] = None
+    auto_accept_99: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="auto_accept_99"), pydantic.Field(alias="auto_accept_99")
+    ] = None
     duo: typing.Optional[DuoSignals] = None
     choice: str
     confidence: float
@@ -32,8 +37,12 @@ class SystemOneResponseAnswersValue_Choice(UniversalBaseModel):
 
 class SystemOneResponseAnswersValue_Noul(UniversalBaseModel):
     type: typing.Literal["noul"] = "noul"
-    auto_accept_95: typing.Optional[bool] = None
-    auto_accept_99: typing.Optional[bool] = None
+    auto_accept_95: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="auto_accept_95"), pydantic.Field(alias="auto_accept_95")
+    ] = None
+    auto_accept_99: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="auto_accept_99"), pydantic.Field(alias="auto_accept_99")
+    ] = None
     duo: typing.Optional[DuoSignals] = None
     noul: float
 
@@ -49,8 +58,12 @@ class SystemOneResponseAnswersValue_Noul(UniversalBaseModel):
 
 class SystemOneResponseAnswersValue_Score(UniversalBaseModel):
     type: typing.Literal["score"] = "score"
-    auto_accept_95: typing.Optional[bool] = None
-    auto_accept_99: typing.Optional[bool] = None
+    auto_accept_95: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="auto_accept_95"), pydantic.Field(alias="auto_accept_95")
+    ] = None
+    auto_accept_99: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="auto_accept_99"), pydantic.Field(alias="auto_accept_99")
+    ] = None
     duo: typing.Optional[DuoSignals] = None
     score: float
     confidence: float

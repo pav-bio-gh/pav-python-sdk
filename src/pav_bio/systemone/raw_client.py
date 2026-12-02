@@ -39,7 +39,7 @@ class RawSystemoneClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SystemOneResponse]:
         """
-        Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass. Compatible with the TypeSafe System One wire contract.
+        Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass, with conformal auto-accept flags and `kit-1-duo` cross-model agreement signals. Compatible with the TypeSafe System One wire contract.
 
         Parameters
         ----------
@@ -177,7 +177,7 @@ class AsyncRawSystemoneClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SystemOneResponse]:
         """
-        Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass. Compatible with the TypeSafe System One wire contract.
+        Answer one or more typed `choice`, `noul` or `score` questions over `state` in a single pass, with conformal auto-accept flags and `kit-1-duo` cross-model agreement signals. Compatible with the TypeSafe System One wire contract.
 
         Parameters
         ----------
