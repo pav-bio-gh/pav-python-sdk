@@ -52,3 +52,82 @@ class SystemOneResponse(UniversalBaseModel):
     def scores(self) -> typing.Dict[str, SystemOneResponseAnswersValue_Score]:
         """All ``score`` answers keyed by question name."""
         return {k: v for k, v in self.answers.items() if isinstance(v, SystemOneResponseAnswersValue_Score)}
+
+    def auto_accepted(
+        self,
+        *,
+        level: typing.Optional[typing.Literal["95", "99"]] = "99",
+        min_confidence: typing.Optional[float] = None,
+        require_duo_agreement: bool = True,
+        max_duo_jsd: typing.Optional[float] = None,
+        max_duo_prob_diff: typing.Optional[float] = None,
+    ) -> typing.Dict[str, SystemOneResponseAnswersValue]:
+        """Subset of ``answers`` passing the conformal and Duo auto-accept policy."""
+        from ..triage import should_auto_accept  # noqa: E402
+
+        return {
+            k: v
+            for k, v in self.answers.items()
+            if should_auto_accept(
+                v,
+                level=level,
+                min_confidence=min_confidence,
+                require_duo_agreement=require_duo_agreement,
+                max_duo_jsd=max_duo_jsd,
+                max_duo_prob_diff=max_duo_prob_diff,
+                model=self.model,
+            )
+        }
+
+    def escalated(
+        self,
+        *,
+        level: typing.Optional[typing.Literal["95", "99"]] = "99",
+        min_confidence: typing.Optional[float] = None,
+        require_duo_agreement: bool = True,
+        max_duo_jsd: typing.Optional[float] = None,
+        max_duo_prob_diff: typing.Optional[float] = None,
+    ) -> typing.Dict[str, SystemOneResponseAnswersValue]:
+        """Subset of ``answers`` failing the auto-accept policy and needing escalation."""
+        from ..triage import should_auto_accept  # noqa: E402
+
+        return {
+            k: v
+            for k, v in self.answers.items()
+            if not should_auto_accept(
+                v,
+                level=level,
+                min_confidence=min_confidence,
+                require_duo_agreement=require_duo_agreement,
+                max_duo_jsd=max_duo_jsd,
+                max_duo_prob_diff=max_duo_prob_diff,
+                model=self.model,
+            )
+        }
+
+    def cascade(
+        self,
+        *,
+        state: typing.Any = None,
+        questions: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        level: typing.Optional[typing.Literal["95", "99"]] = "99",
+        min_confidence: typing.Optional[float] = None,
+        require_duo_agreement: bool = True,
+        max_duo_jsd: typing.Optional[float] = None,
+        max_duo_prob_diff: typing.Optional[float] = None,
+        fallback: typing.Optional[typing.Callable[..., typing.Any]] = None,
+    ) -> typing.Any:
+        """Partition ``answers`` into auto-accepted vs. escalated, optionally invoking ``fallback``."""
+        from ..triage import cascade as _run_cascade  # noqa: E402
+
+        return _run_cascade(
+            self,
+            state=state,
+            questions=questions,
+            level=level,
+            min_confidence=min_confidence,
+            require_duo_agreement=require_duo_agreement,
+            max_duo_jsd=max_duo_jsd,
+            max_duo_prob_diff=max_duo_prob_diff,
+            fallback=fallback,
+        )

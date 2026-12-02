@@ -25,7 +25,9 @@ from pav_bio import (
 
 BASE_URL = os.environ.get("PAV_BASE_URL", "https://api.pav.bio")
 
-pytestmark = pytest.mark.skipif(not os.environ.get("PAV_API_KEY"), reason="needs PAV_API_KEY")
+pytestmark = pytest.mark.skipif(
+    not os.environ.get("PAV_API_KEY"), reason="needs PAV_API_KEY"
+)
 
 #: Resource -> the list row's id field; ``get`` takes that id.
 RESOURCES = {
@@ -77,7 +79,9 @@ def test_list_pages_follow_the_cursor_without_repeats(client: Pav) -> None:
             break
     assert len(seen) == 60
     assert len(set(seen)) == 60
-    first = next(iter(client.programs.list(company=["PFE"], view="slim", limit=20).iter_pages()))
+    first = next(
+        iter(client.programs.list(company=["PFE"], view="slim", limit=20).iter_pages())
+    )
     assert first.response.total >= 60
 
 
@@ -159,11 +163,39 @@ def test_models_and_systemone(client: Pav) -> None:
     assert status_ans.type == "choice"
     assert status_ans.choice == "discontinued"
     assert status_ans.confidence > 0.8
+    assert status_ans.auto_accept_95 is True
+    assert isinstance(status_ans.auto_accept_99, bool)
+    assert status_ans.duo is None
     safety_ans = res.answers["safety_hold"]
     assert safety_ans.type == "noul"
     assert safety_ans.noul < 0.2
+    assert isinstance(safety_ans.auto_accept_95, bool)
     eff_ans = res.answers["efficacy_signal"]
     assert eff_ans.type == "score"
     assert eff_ans.score < 0.5
     assert eff_ans.probabilities[0] > 0.8
     assert isinstance(eff_ans.legend[0], str)
+    assert isinstance(eff_ans.auto_accept_95, bool)
+
+    triage = res.cascade(level="95")
+    assert "program_status" in triage.accepted
+    assert triage.total_count == 3
+
+    duo_res = client.system_one(
+        "Phase 2 trial met its primary endpoint (ORR 62% vs 24%, p<0.001).",
+        {
+            "met_primary": Noul(
+                instructions="Did the trial meet its primary endpoint?",
+            ),
+        },
+        model="kit-1-duo",
+    )
+    assert duo_res.model == "kit-1-duo"
+    met_ans = duo_res.nouls["met_primary"]
+    assert met_ans.noul > 0.8
+    assert isinstance(met_ans.auto_accept_95, bool)
+    assert isinstance(met_ans.auto_accept_99, bool)
+    assert met_ans.duo is not None
+    assert isinstance(met_ans.duo.models_agree, bool)
+    assert 0.0 <= met_ans.duo.jsd <= 1.0
+    assert 0.0 <= met_ans.duo.max_prob_diff <= 1.0

@@ -4,9 +4,25 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .duo_signals import DuoSignals
 
 
 class ChoiceAnswer(UniversalBaseModel):
+    auto_accept_95: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the answer's top-class probability meets the model's 95% calibration-set conformal auto-accept threshold.
+    """
+
+    auto_accept_99: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the answer's top-class probability meets the model's 99% calibration-set conformal auto-accept threshold.
+    """
+
+    duo: typing.Optional[DuoSignals] = pydantic.Field(default=None)
+    """
+    Cross-model agreement and divergence signals. Present when `model` is `kit-1-duo`; omitted for `kit-1`.
+    """
+
     choice: str = pydantic.Field()
     """
     Option key with the highest probability.

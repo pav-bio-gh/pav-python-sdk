@@ -38,6 +38,7 @@ if typing.TYPE_CHECKING:
     from .drug_company import DrugCompany
     from .drug_detail import DrugDetail
     from .drug_list_response import DrugListResponse
+    from .duo_signals import DuoSignals
     from .error_body import ErrorBody
     from .error_envelope import ErrorEnvelope
     from .fda_application_dossier import FdaApplicationDossier
@@ -129,6 +130,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DrugCompany": ".drug_company",
     "DrugDetail": ".drug_detail",
     "DrugListResponse": ".drug_list_response",
+    "DuoSignals": ".duo_signals",
     "ErrorBody": ".error_body",
     "ErrorEnvelope": ".error_envelope",
     "FdaApplicationDossier": ".fda_application_dossier",
@@ -242,6 +244,7 @@ __all__ = [
     "DrugCompany",
     "DrugDetail",
     "DrugListResponse",
+    "DuoSignals",
     "ErrorBody",
     "ErrorEnvelope",
     "FdaApplicationDossier",

@@ -4,9 +4,25 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .duo_signals import DuoSignals
 
 
 class NoulAnswer(UniversalBaseModel):
+    auto_accept_95: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the answer's top-class probability meets the model's 95% calibration-set conformal auto-accept threshold.
+    """
+
+    auto_accept_99: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the answer's top-class probability meets the model's 99% calibration-set conformal auto-accept threshold.
+    """
+
+    duo: typing.Optional[DuoSignals] = pydantic.Field(default=None)
+    """
+    Cross-model agreement and divergence signals. Present when `model` is `kit-1-duo`; omitted for `kit-1`.
+    """
+
     noul: float = pydantic.Field()
     """
     Probability of a yes or true outcome, from 0 to 1. Values near 1 favor yes, near 0 favor no, and near 0.5 signal uncertainty.

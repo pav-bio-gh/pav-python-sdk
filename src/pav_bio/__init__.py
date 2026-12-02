@@ -39,6 +39,7 @@ if typing.TYPE_CHECKING:
         DrugCompany,
         DrugDetail,
         DrugListResponse,
+        DuoSignals,
         ErrorBody,
         ErrorEnvelope,
         FdaApplicationDossier,
@@ -128,6 +129,14 @@ if typing.TYPE_CHECKING:
     from ._default_clients import DefaultAioHttpClient, DefaultAsyncHttpxClient
     from .client import AsyncPav, Pav
     from .primitives import Choice, Noul, Score
+    from .triage import (
+        CascadeDecision,
+        CascadeResult,
+        async_cascade,
+        cascade,
+        escalation_reasons,
+        should_auto_accept,
+    )
     from .environment import PavEnvironment
     from .patents import ListPatentsRequestStatus
     from .systemone import (
@@ -140,9 +149,15 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AsyncPav": ".client",
     "BadRequestError": ".errors",
+    "CascadeDecision": ".triage",
+    "CascadeResult": ".triage",
     "Choice": ".primitives",
     "Noul": ".primitives",
     "Score": ".primitives",
+    "async_cascade": ".triage",
+    "cascade": ".triage",
+    "escalation_reasons": ".triage",
+    "should_auto_accept": ".triage",
     "ChoiceAnswer": ".types",
     "ChoiceQuestion": ".types",
     "ChoiceQuestionCriteriaValue": ".types",
@@ -177,6 +192,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DrugCompany": ".types",
     "DrugDetail": ".types",
     "DrugListResponse": ".types",
+    "DuoSignals": ".types",
     "ErrorBody": ".types",
     "ErrorEnvelope": ".types",
     "FdaApplicationDossier": ".types",
@@ -292,9 +308,15 @@ def __dir__():
 __all__ = [
     "AsyncPav",
     "BadRequestError",
+    "CascadeDecision",
+    "CascadeResult",
     "Choice",
     "Noul",
     "Score",
+    "async_cascade",
+    "cascade",
+    "escalation_reasons",
+    "should_auto_accept",
     "ChoiceAnswer",
     "ChoiceQuestion",
     "ChoiceQuestionCriteriaValue",
@@ -329,6 +351,7 @@ __all__ = [
     "DrugCompany",
     "DrugDetail",
     "DrugListResponse",
+    "DuoSignals",
     "ErrorBody",
     "ErrorEnvelope",
     "FdaApplicationDossier",
